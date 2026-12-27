@@ -22,8 +22,8 @@ var tag=document.createElement('script');
 tag.src='https://www.youtube.com/iframe_api';
 document.head.appendChild(tag);
 window.onYouTubeIframeAPIReady=function(){
-  player=new YT.Player('p',{width:'100%',height:'100%',videoId:vid,playerVars:{playsinline:1,controls:0,rel:0,fs:0,iv_load_policy:3,start:start,origin:location.origin},events:{
-    onReady:function(){ready=true;post({type:'yt-ready'});},
+  player=new YT.Player('p',{width:'100%',height:'100%',videoId:vid,playerVars:{playsinline:1,controls:0,rel:0,fs:0,iv_load_policy:3,cc_load_policy:0,start:start,origin:location.origin},events:{
+    onReady:function(e){ready=true;try{e.target.unloadModule('captions');}catch(_){}try{e.target.unloadModule('cc');}catch(_){}post({type:'yt-ready'});},
     onStateChange:function(e){playing=(e.data===1);document.getElementById('ov').style.display=playing?'none':'flex';post({type:'yt-state',state:e.data,time:player.getCurrentTime(),duration:player.getDuration()});},
     onError:function(e){post({type:'yt-error',code:e.data});}
   }});
