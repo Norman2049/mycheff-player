@@ -1,16 +1,15 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>autoplay test</title>
-<style>body{margin:0;font-family:sans-serif;background:#111;color:#fff}button{font-size:28px;padding:24px;margin:16px}#f{width:100%;aspect-ratio:16/9;border:0}</style></head>
+<title>segment loop test</title>
+<style>body{margin:0;font-family:sans-serif;background:#111;color:#fff}button{font-size:28px;padding:24px;margin:16px}#f{width:100%;aspect-ratio:16/9;border:0}#log{font-size:24px;padding:8px 16px}</style></head>
 <body>
-<button id="b">▶3:12 を開く</button>
+<button id="b">▶3:12-3:22 ループ</button>
 <div id="log"></div>
-<iframe id="f" allow="autoplay; encrypted-media; picture-in-picture" src="https://norman2049.github.io/mycheff-player/player.html?v=-u5UVURQhgs&start=192"></iframe>
+<iframe id="f" allow="autoplay; encrypted-media; picture-in-picture" src="https://norman2049.github.io/mycheff-player/player.html?v=-u5UVURQhgs&start=192&end=202"></iframe>
 <script>
 var f=document.getElementById('f'),log=document.getElementById('log');
 window.addEventListener('message',function(e){var d=e.data||{};if(d.type==='yt-state'){log.textContent='state='+d.state+' time='+Math.round(d.time)+'/'+Math.round(d.duration);}});
 document.getElementById('b').addEventListener('click',function(){
-  f.contentWindow.postMessage({type:'yt-cmd',cmd:'play'},'*');
-  log.textContent='sent play';
+  f.contentWindow.postMessage({type:'yt-cmd',cmd:'segment',start:192,end:202},'*');
 });
 </script></body></html>
